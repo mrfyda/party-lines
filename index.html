@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Party Lines</title>
+<meta name="description" content="A short quiz about money, culture and state power. Eighteen quick choices, then a map of where you land.">
+<meta property="og:title" content="Party Lines">
+<meta property="og:description" content="Eighteen quick choices about money, culture and state power. Get a map of where you land.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23F3EBDC'/%3E%3Cpath d='M50 12v76M12 50h76' stroke='%231C1A17' stroke-width='4'/%3E%3Ccircle cx='32' cy='66' r='13' fill='%23BF5145' stroke='%231C1A17' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3EBDC;
+    --paper2:#FBF5E8;
+    --ink:#1C1A17;
+    --muted:#6B6252;
+    --line:rgba(28,26,23,.16);
+    --serif:"Fraunces","Iowan Old Style",Palatino,Georgia,serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background-color:#F3EBDC;
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.10 0 0 0 0 0.09 0 0 0 0.055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:660px;margin:0 auto;padding:26px 20px 34px;min-height:100vh;display:flex;flex-direction:column}
+  main{flex:1;display:flex;flex-direction:column}
+  .screen{animation:screenIn .25s ease-out both}
+  .screen[hidden]{display:none!important}
+  @keyframes screenIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .kicker{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  .display{font-family:var(--serif);font-weight:600;font-size:clamp(42px,11vw,66px);line-height:1.0;letter-spacing:-.02em;margin:0 0 12px}
+  .lede{font-size:18px;line-height:1.45;color:#3B362E;margin:0 0 18px;max-width:42ch}
+  .hero-map{margin:6px 0 22px}
+  .hero-map svg,.mapsvg{display:block;width:100%;height:auto}
+
+  .btn{font:inherit;font-weight:600;font-size:16px;line-height:1.2;padding:14px 20px;border-radius:14px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:transform .12s ease,background-color .15s ease,color .15s ease;text-align:center}
+  .btn:hover{background:rgba(28,26,23,.07)}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn.primary:hover{background:#33302A}
+  .btn.ghost{border-color:transparent;padding-left:10px;padding-right:10px}
+  .btn.big{font-size:18px;padding:17px 26px;width:100%}
+  .btn[disabled]{opacity:.35;cursor:default}
+  .btn[disabled]:hover{background:transparent}
+  .btn:focus-visible,.opt:focus-visible,.linkish:focus-visible,a:focus-visible{outline:3px solid #2E7D7A;outline-offset:3px}
+
+  /* ---- quiz ---- */
+  .qtop{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:8px}
+  .qmeta{flex:1;max-width:300px}
+  .qcount{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+  .qcount b{color:var(--ink);font-size:15px}
+  .qbar{height:4px;border-radius:2px;background:rgba(28,26,23,.14);overflow:hidden}
+  .qbar i{display:block;height:100%;width:0;background:var(--ink);border-radius:2px;transition:width .25s ease}
+  .qmini{width:96px;height:96px;flex:none;opacity:0;transition:opacity .35s ease}
+  .qmini.on{opacity:1}
+  .qmini svg{width:96px;height:96px;display:block}
+  .qlead{font-size:13px;color:var(--muted);letter-spacing:.02em;margin:0 0 10px}
+  .card{background:var(--paper2);border:2px solid var(--ink);border-radius:20px;padding:22px 20px 20px;box-shadow:5px 5px 0 rgba(28,26,23,.14)}
+  .card.in{animation:cardIn .22s ease-out both}
+  @keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .scene{font-family:var(--serif);font-size:clamp(22px,5.6vw,27px);font-weight:500;line-height:1.22;margin:0 0 18px;letter-spacing:-.01em}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;font:inherit;font-size:17px;line-height:1.38;color:var(--ink);background:var(--paper);border:1.5px solid rgba(28,26,23,.3);border-radius:14px;padding:14px 15px;cursor:pointer;transition:border-color .15s,background-color .15s,transform .12s}
+  .opt:hover{border-color:var(--ink);background:#FFFBF0;transform:translateY(-1px)}
+  .opt:active{transform:translateY(0)}
+  .opt .tag{flex:none;width:26px;height:26px;margin-top:1px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:11px;font-weight:700}
+  .qfoot{margin-top:16px;display:flex}
+
+  /* ---- result ---- */
+  .result-head{text-align:center;margin-bottom:18px}
+  .emblem svg{width:96px;height:96px;display:block;margin:0 auto 12px}
+  .result-head .kicker{margin-bottom:6px}
+  .result-head .display{font-size:clamp(40px,10vw,58px);margin-bottom:6px}
+  .sub{font-size:15px;color:var(--muted);margin:0}
+  .maplabel{font-size:13px;color:var(--muted);text-align:center;margin:10px 0 0}
+  .desc{margin:22px 0 6px;border-top:1.5px solid var(--line);padding-top:18px}
+  .desc p{margin:0 0 10px;font-size:17px;line-height:1.5;color:#33302A}
+  .desc p:last-child{margin-bottom:0}
+  .strip{margin:16px 0 6px}
+  .axrow{padding:12px 0;border-top:1.5px solid var(--line)}
+  .axhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:9px}
+  .axname{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .axword{font-size:13.5px;color:#3B362E}
+  .axword b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+  .axbar{position:relative;height:14px;margin:0 8px}
+  .axbar::before{content:"";position:absolute;left:-8px;right:-8px;top:6px;height:2px;background:rgba(28,26,23,.18);border-radius:1px}
+  .axmid{position:absolute;left:50%;top:3px;width:2px;height:8px;background:rgba(28,26,23,.4);transform:translateX(-1px)}
+  .axdot{position:absolute;top:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink);border:3px solid var(--paper)}
+  .actions{display:grid;gap:10px;margin-top:24px}
+  .shared{background:var(--paper2);border:1.5px solid rgba(28,26,23,.25);border-radius:14px;padding:12px 14px;font-size:14.5px;margin-bottom:18px;text-align:center}
+  .linkish{font:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+  .micro{font-size:13px;color:var(--muted);text-align:center;margin:10px 0 0;min-height:1.2em}
+
+  .foot{margin-top:26px;padding-top:16px;border-top:1.5px solid var(--line);font-size:13px;color:var(--muted);display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .foot a{color:var(--muted);text-underline-offset:3px}
+  .foot a:hover{color:var(--ink)}
+
+  @media (prefers-reduced-motion:reduce){
+    .screen,.card.in{animation:none!important}
+    .qbar i,.qmini,.btn,.opt{transition:none!important}
+  }
+</style>
+</head>
+<body>
+<noscript><p style="max-width:660px;margin:24px auto 0;padding:0 20px;font-family:system-ui,sans-serif">This quiz needs JavaScript to run. The page has no server and does all its work in your browser.</p></noscript>
+<div class="wrap">
+  <main>
+    <section id="screen-landing" class="screen">
+      <p class="kicker">A short quiz · about 3 minutes</p>
+      <h1 class="display">Party Lines</h1>
+      <p class="lede">Where do you stand? Eighteen quick choices about money, culture and state power, then a map of where you land.</p>
+      <div class="hero-map" id="heroMap"></div>
+      <button class="btn primary big" id="btnStart">Start the quiz</button>
+      <p class="micro">No account. No server. Your answers stay in your browser.</p>
+    </section>
+
+    <section id="screen-quiz" class="screen" hidden>
+      <div class="qtop">
+        <div class="qmeta">
+          <div class="qcount"><b id="qNum">1</b> <span id="qTotal">/ 18</span></div>
+          <div class="qbar"><i id="qFill"></i></div>
+        </div>
+        <div class="qmini" id="qmini"></div>
+      </div>
+      <p class="qlead">Pick the answer closer to your view.</p>
+      <div class="card" id="qcard">
+        <p class="scene" id="scene"></p>
+        <div class="opts" id="opts"></div>
+      </div>
+      <div class="qfoot"><button class="btn ghost" id="btnBack">← Back</button></div>
+    </section>
+
+    <section id="screen-result" class="screen" hidden>
+      <div id="result"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a href="how-it-works.html">How this works</a>
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  const INK = '#1C1A17';
+  const PAPER = '#F3EBDC';
+  const MUTED = '#6B6252';
+  const SANS = "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+  const SERIF = "Fraunces, 'Iowan Old Style', Palatino, Georgia, serif";
+  const BASE_TITLE = 'Party Lines';
+
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const f = (n) => Math.round(n * 100) / 100;
+  const fmtVal = (v) => String(v).replace('-', '−');
+
+  /* ------------------------------------------------------------------ */
+  /* Deterministic irregular blob path (topographic look)                */
+  /* ------------------------------------------------------------------ */
+  function mulberry32(a){
+    return function(){
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function smoothClosedPath(pts){
+    const n = pts.length;
+    let d = `M${f(pts[0][0])} ${f(pts[0][1])}`;
+    for (let i = 0; i < n; i++){
+      const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+      const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d += ` C${f(c1[0])} ${f(c1[1])} ${f(c2[0])} ${f(c2[1])} ${f(p2[0])} ${f(p2[1])}`;
+    }
+    return d + 'Z';
+  }
+  function blobPath(cx, cy, rx, ry, seed, wobble, n){
+    const rnd = mulberry32(seed * 7919 + 13);
+    const pts = [];
+    for (let i = 0; i < n; i++){
+      const a = (i / n) * Math.PI * 2;
+      const k = 1 + (rnd() * 2 - 1) * wobble;
+      pts.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]);
+    }
+    return smoothClosedPath(pts);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Emblems: one geometric mark per type, drawn in a 120x120 box        */
+  /* ------------------------------------------------------------------ */
+  function emblemInner(id){
+    const T = TYPES[id];
+    const c = T.color, tint = T.tint, ink = INK, paper = PAPER;
+    const bg = `<circle cx="60" cy="60" r="56" fill="${tint}"/>`;
+    switch (id){
+      case 'reformer':
+        return bg + `
+          <path d="M34 74a26 26 0 0 1 52 0Z" fill="${c}"/>
+          <g fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round">
+            <path d="M60 40V29"/><path d="M34.5 48.5 27.5 41.5"/><path d="M85.5 48.5 92.5 41.5"/>
+          </g>
+          <path d="M22 74H98" fill="none" stroke="${ink}" stroke-width="4.5" stroke-linecap="round"/>`;
+      case 'moderniser':
+        return bg + `
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="9">
+            <path d="M32 86 60 58 88 86" stroke="${ink}"/>
+            <path d="M32 60 60 32 88 60" stroke="${c}"/>
+          </g>`;
+      case 'villageWorker':
+        return bg + `
+          <path d="M30 64 60 34 90 64V94H30Z" fill="${c}"/>
+          <rect x="52" y="70" width="16" height="24" fill="${paper}"/>
+          <path d="M20 94H100" fill="none" stroke="${ink}" stroke-width="4.5" stroke-linecap="round"/>`;
+      case 'steward':
+        return bg + `
+          <path d="M60 26 88 37v25c0 16-12 27-28 34-16-7-28-18-28-34V37Z" fill="${c}"/>
+          <path d="M42 50h36" fill="none" stroke="${paper}" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="60" cy="70" r="6" fill="${paper}"/>`;
+      case 'leveler':
+        return bg + `
+          <path d="M60 88V40" fill="none" stroke="${ink}" stroke-width="5" stroke-linecap="round"/>
+          <path d="M26 46H94" fill="none" stroke="${ink}" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="60" cy="37" r="5" fill="${ink}"/>
+          <path d="M26 46V62M94 46V62" fill="none" stroke="${ink}" stroke-width="3"/>
+          <path d="M12 62h28q-14 20-28 0Z" fill="${c}"/>
+          <path d="M80 62h28q-14 20-28 0Z" fill="${c}"/>
+          <path d="M42 88h36" fill="none" stroke="${ink}" stroke-width="5" stroke-linecap="round"/>`;
+      case 'merchant':
+        return bg + `
+          <path d="M60 24 96 60 60 96 24 60Z" fill="none" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M60 42 78 60 60 78 42 60Z" fill="${c}"/>`;
+      case 'pioneer':
+        return bg + `
+          <path d="M60 22 68.5 51.5 98 60 68.5 68.5 60 98 51.5 68.5 22 60 51.5 51.5Z" fill="${c}"/>
+          <circle cx="60" cy="60" r="6" fill="${paper}"/>`;
+      case 'keeper':
+        return bg + `
+          <path d="M32 92V58a28 28 0 0 1 56 0v34H70V60a10 10 0 0 0-20 0v32Z" fill="${c}"/>
+          <path d="M22 92H98" fill="none" stroke="${ink}" stroke-width="4.5" stroke-linecap="round"/>`;
+      case 'balancer':
+        return bg + `
+          <circle cx="60" cy="60" r="26" fill="none" stroke="${c}" stroke-width="7"/>
+          <circle cx="60" cy="60" r="8" fill="${ink}"/>
+          <path d="M26 60H14M94 60H106" fill="none" stroke="${ink}" stroke-width="4.5" stroke-linecap="round"/>`;
+    }
+    return bg;
+  }
+  function emblemSVG(id){
+    return `<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">${emblemInner(id)}</svg>`;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* The map                                                             */
+  /* ------------------------------------------------------------------ */
+  const MAP_VIEWBOX = '-26 68 480 380';
+  const MINI_VIEWBOX = '70 70 340 340';
+
+  function mapInner(o){
+    const labels = o.labels !== false;
+    const terrain = o.terrain !== false;
+    const blob = o.blob || null;
+    const uid = o.uid || 'm';
+    const sans = o.sans || SANS;
+    const clip = uid + 'clip';
+    let s = '';
+    s += `<defs><clipPath id="${clip}"><rect x="80" y="80" width="320" height="320" rx="16"/></clipPath></defs>`;
+    s += `<rect x="80" y="80" width="320" height="320" rx="16" fill="${PAPER}"/>`;
+    s += `<g clip-path="url(#${clip})">`;
+    if (terrain){
+      const quads = [
+        ['reformer', 160, 160, 11],
+        ['moderniser', 320, 160, 23],
+        ['villageWorker', 160, 320, 37],
+        ['steward', 320, 320, 51]
+      ];
+      for (const [t, cx, cy, seed] of quads){
+        const col = TYPES[t].color;
+        s += `<path d="${blobPath(cx, cy, 76, 74, seed, 0.10, 9)}" fill="${col}" fill-opacity="0.16"/>`;
+        s += `<path d="${blobPath(cx, cy, 55, 53, seed, 0.10, 9)}" fill="none" stroke="${col}" stroke-opacity="0.38" stroke-width="1.6"/>`;
+        s += `<path d="${blobPath(cx, cy, 35, 34, seed, 0.10, 9)}" fill="none" stroke="${col}" stroke-opacity="0.38" stroke-width="1.6"/>`;
+      }
+      s += `<g fill="none" stroke="${INK}" stroke-opacity="0.38" stroke-width="1.7" stroke-dasharray="5 6">`;
+      s += `<path d="M240 80V400"/><path d="M80 240H400"/></g>`;
+    } else {
+      s += `<g fill="none" stroke="${INK}" stroke-width="1.5" stroke-opacity="0.13">`;
+      s += `<path d="M170 80V400"/><path d="M310 80V400"/><path d="M80 170H400"/><path d="M80 310H400"/></g>`;
+      s += `<g fill="none" stroke="${INK}" stroke-width="1.8" stroke-opacity="0.28">`;
+      s += `<path d="M240 80V400"/><path d="M80 240H400"/></g>`;
+    }
+    s += `</g>`;
+    s += `<rect x="80" y="80" width="320" height="320" rx="16" fill="none" stroke="${INK}" stroke-opacity="0.6" stroke-width="2"/>`;
+    if (blob){
+      const cx = 240 + blob.x * 1.4;
+      const cy = 240 - blob.y * 1.4;
+      s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(blob.r)}" fill="${blob.color}" stroke="${INK}" stroke-width="2.4"/>`;
+      s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(Math.max(2.4, blob.r * 0.26))}" fill="${PAPER}"/>`;
+    }
+    if (labels){
+      const lbl = `font-family="${sans}" font-size="10.5" font-weight="600" letter-spacing="1.6" fill="${INK}"`;
+      const cap = `font-family="${sans}" font-size="10" font-weight="500" letter-spacing="2" fill="${INK}" fill-opacity="0.5"`;
+      s += `<g>
+        <text x="80" y="434" text-anchor="start" ${lbl} fill-opacity="0.8">LEFT</text>
+        <text x="240" y="434" text-anchor="middle" ${cap}>ECONOMIC</text>
+        <text x="400" y="434" text-anchor="end" ${lbl} fill-opacity="0.8">RIGHT</text>
+        <text transform="rotate(-90 36 148)" x="36" y="148" text-anchor="middle" ${lbl} fill-opacity="0.8">PROGRESSIVE</text>
+        <text transform="rotate(-90 36 240)" x="36" y="240" text-anchor="middle" ${cap}>SOCIAL</text>
+        <text transform="rotate(-90 36 332)" x="36" y="332" text-anchor="middle" ${lbl} fill-opacity="0.8">CONSERVATIVE</text>
+      </g>`;
+    }
+    return s;
+  }
+
+  function mapSVG(o){
+    const vb = o.viewBox || MAP_VIEWBOX;
+    return `<svg viewBox="${vb}" class="mapsvg" role="img" aria-label="${esc(o.aria || 'Political map')}" xmlns="http://www.w3.org/2000/svg">${mapInner(o)}</svg>`;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Scoring                                                             */
+  /* ------------------------------------------------------------------ */
+  const radiusFor = (power) => 6 + ((power + 100) / 200) * 14;
+
+  function classify(e, s){
+    if (e === 0 && s === 0) return 'balancer';
+    if (e === 0) return s > 0 ? 'pioneer' : 'keeper';
+    if (s === 0) return e < 0 ? 'leveler' : 'merchant';
+    if (e < 0 && s > 0) return 'reformer';
+    if (e > 0 && s > 0) return 'moderniser';
+    if (e < 0 && s < 0) return 'villageWorker';
+    return 'steward';
+  }
+
+  const AXIS_COUNT = { econ: 0, social: 0, power: 0 };
+  for (const it of ITEMS) AXIS_COUNT[it.axis]++;
+  const PER_AXIS = AXIS_COUNT.econ;
+  const LEVELS = PER_AXIS + 1;                                 // 7 score levels
+
+  function scoresFromAnswers(ans){
+    const sum = { econ: 0, social: 0, power: 0 };
+    for (const id of Object.keys(ans)){
+      const it = ITEM_BY_ID[id];
+      if (it) sum[it.axis] += ans[id];
+    }
+    const out = {};
+    for (const ax of ['econ', 'social', 'power']){
+      out[ax] = Math.round(sum[ax] * 100 / AXIS_COUNT[ax]);
+    }
+    return out;
+  }
+
+  // Score levels are -100 .. +100 in 2*LEVELS steps; one base-LEVELS digit each.
+  const encDigit = (v) => Math.round((v + 100) * (LEVELS - 1) / 200);   // 0..LEVELS-1
+  const decDigit = (d) => Math.round(d * 200 / (LEVELS - 1) - 100);
+  const encodeScores = (sc) => `${encDigit(sc.econ)}${encDigit(sc.social)}${encDigit(sc.power)}`;
+  function decodeHash(hash){
+    const m = /^#s=([0-6])([0-6])([0-6])$/.exec(hash || '');
+    if (!m) return null;
+    return { econ: decDigit(+m[1]), social: decDigit(+m[2]), power: decDigit(+m[3]) };
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* State and screens                                                   */
+  /* ------------------------------------------------------------------ */
+  let order = [];
+  let answered = [];
+  let answers = {};
+  let currentScores = null;
+
+  function show(name){
+    for (const el of document.querySelectorAll('.screen')){
+      el.hidden = (el.id !== 'screen-' + name);
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function buildOrder(){
+    const by = { econ: [], social: [], power: [] };
+    for (const it of ITEMS) by[it.axis].push(it);
+    for (const list of Object.values(by)){
+      for (let i = list.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+    }
+    const out = [];
+    for (let k = 0; k < by.econ.length; k++){
+      for (const ax of ['econ', 'social', 'power']) out.push(by[ax][k]);
+    }
+    return out;
+  }
+
+  function startQuiz(){
+    window.history.replaceState(null, '', location.pathname + location.search);
+    order = buildOrder();
+    answered = [];
+    answers = {};
+    currentScores = null;
+    document.title = BASE_TITLE;
+    show('quiz');
+    renderQuestion();
+  }
+
+  function renderQuestion(focusOpt){
+    const q = answered.length;
+    const it = order[q];
+    $('#qNum').textContent = String(q + 1);
+    $('#qFill').style.width = ((q + 1) / ITEMS.length * 100) + '%';
+    $('#scene').textContent = it.scene;
+    $('#opts').innerHTML =
+      `<button class="opt" type="button" data-side="A"><span class="tag">A</span><span>${esc(it.A.t)}</span></button>` +
+      `<button class="opt" type="button" data-side="B"><span class="tag">B</span><span>${esc(it.B.t)}</span></button>`;
+    const card = $('#qcard');
+    card.classList.remove('in');
+    void card.offsetWidth;
+    card.classList.add('in');
+    $('#btnBack').disabled = (q === 0);
+
+    const mini = $('#qmini');
+    if (answered.length >= Math.ceil(ITEMS.length / 2)){
+      const p = scoresFromAnswers(answers);
+      mini.innerHTML = mapSVG({
+        labels: false, terrain: false,
+        blob: { x: p.econ, y: p.social, r: radiusFor(p.power), color: INK },
+        uid: 'p', viewBox: MINI_VIEWBOX, aria: 'Preview map'
+      });
+      mini.classList.add('on');
+    } else {
+      mini.innerHTML = '';
+      mini.classList.remove('on');
+    }
+    if (focusOpt){
+      const first = $('#opts .opt');
+      if (first) first.focus({ preventScroll: true });
+    }
+  }
+
+  function onOptionClick(e){
+    const btn = e.target.closest('.opt');
+    if (!btn) return;
+    const it = order[answered.length];
+    if (!it) return;
+    const side = btn.dataset.side;
+    answers[it.id] = it[side].p;
+    answered.push(it.id);
+    if (answered.length === ITEMS.length) finishQuiz();
+    else renderQuestion(true);
+  }
+
+  function goBack(){
+    if (!answered.length) return;
+    const id = answered.pop();
+    delete answers[id];
+    renderQuestion(true);
+  }
+
+  function finishQuiz(){
+    const sc = scoresFromAnswers(answers);
+    currentScores = sc;
+    window.history.replaceState(null, '', '#s=' + encodeScores(sc));
+    renderResult(sc, false);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Result                                                              */
+  /* ------------------------------------------------------------------ */
+  function stripRow(name, v, word){
+    const pct = (v + 100) / 2;
+    return `<div class="axrow">
+      <div class="axhead"><span class="axname">${esc(name)}</span><span class="axword">${esc(word)} <b>${fmtVal(v)}</b></span></div>
+      <div class="axbar"><span class="axmid"></span><span class="axdot" style="left:${pct}%"></span></div>
+    </div>`;
+  }
+
+  function renderResult(sc, shared){
+    const type = classify(sc.econ, sc.social);
+    const T = TYPES[type];
+    const r = radiusFor(sc.power);
+    const map = mapSVG({
+      labels: true, terrain: true,
+      blob: { x: sc.econ, y: sc.social, r, color: T.color },
+      uid: 'r',
+      aria: `Political map. Your dot is in the region for ${T.name}.`
+    });
+    const rows = [
+      stripRow('Economic', sc.econ, WORD.econ[String(sc.econ)]),
+      stripRow('Social', sc.social, WORD.social[String(sc.social)]),
+      stripRow('State power', sc.power, WORD.power[String(sc.power)])
+    ].join('');
+
+    $('#result').innerHTML = `
+      ${shared ? `<div class="shared">Want your own map? <button class="linkish" type="button" data-act="own">Take the quiz yourself →</button></div>` : ''}
+      <div class="result-head">
+        <div class="emblem">${emblemSVG(type)}</div>
+        <p class="kicker">${shared ? 'Shared result' : 'Your result'}</p>
+        <h1 class="display">${esc(T.name)}</h1>
+        <p class="sub">${esc(T.sub)}</p>
+      </div>
+      <div class="hero-map">${map}</div>
+      <p class="maplabel">The dot is you. A larger dot means more state power.</p>
+      <div class="desc">
+        <p>${esc(T.desc)}</p>
+        <p>${esc(POWER_TEXT[String(sc.power)])}</p>
+      </div>
+      <div class="strip" aria-label="Your scores">${rows}</div>
+      <div class="actions">
+        <button class="btn primary" type="button" data-act="png">Save as image</button>
+        <button class="btn" type="button" data-act="copy">Copy link</button>
+        <button class="btn ghost" type="button" data-act="again">Take it again</button>
+      </div>
+      <p class="micro" id="msg" aria-live="polite"></p>`;
+
+    document.title = `${T.name} — ${BASE_TITLE}`;
+    show('result');
+  }
+
+  function msg(text){
+    const el = $('#msg');
+    if (el) el.textContent = text;
+  }
+
+  async function copyLink(){
+    const url = location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      msg('Link copied.');
+    } catch (err) {
+      window.prompt('Copy this link:', url);
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Share card (PNG)                                                    */
+  /* ------------------------------------------------------------------ */
+  function wrapText(text, maxChars){
+    const words = String(text).split(/\s+/);
+    const lines = [];
+    let line = '';
+    for (const w of words){
+      if ((line ? line + ' ' : '') .length + w.length <= maxChars) line = line ? line + ' ' + w : w;
+      else { if (line) lines.push(line); line = w; }
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function buildCardSVG(sc){
+    const type = classify(sc.econ, sc.social);
+    const T = TYPES[type];
+    const r = radiusFor(sc.power);
+    const W = 1080, H = 1350;
+    const serif = "Georgia, 'Times New Roman', serif";
+    const sans = "'Helvetica Neue', Arial, sans-serif";
+    const ink = INK, muted = MUTED, paper = PAPER;
+
+    const descLines = wrapText(T.desc + ' ' + POWER_TEXT[String(sc.power)], 56).slice(0, 5);
+    const descSvg = descLines.map((ln, i) =>
+      `<text x="540" y="${1076 + i * 36}" text-anchor="middle" font-family="${sans}" font-size="26" fill="#33302A">${esc(ln)}</text>`
+    ).join('');
+
+    const summary = `Economic ${fmtVal(sc.econ)}  ·  Social ${fmtVal(sc.social)}  ·  State power ${fmtVal(sc.power)}`;
+    const host = (location.host + location.pathname).replace(/\/$/, '');
+
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <rect width="${W}" height="${H}" fill="${paper}"/>
+  <rect x="28" y="28" width="${W - 56}" height="${H - 56}" rx="26" fill="none" stroke="${ink}" stroke-opacity="0.28" stroke-width="3"/>
+  <text x="540" y="86" text-anchor="middle" font-family="${sans}" font-size="23" font-weight="700" letter-spacing="6" fill="${muted}">PARTY LINES</text>
+  <g transform="translate(423,104) scale(1.95)">${emblemInner(type)}</g>
+  <text x="540" y="424" text-anchor="middle" font-family="${serif}" font-size="76" font-weight="700" fill="${ink}">${esc(T.name)}</text>
+  <text x="540" y="472" text-anchor="middle" font-family="${sans}" font-size="27" fill="${muted}">${esc(T.sub)}</text>
+  <svg x="210" y="488" width="660" height="522.5" viewBox="0 68 480 380">${mapInner({ labels: true, terrain: true, blob: { x: sc.econ, y: sc.social, r, color: T.color }, uid: 'c', sans })}</svg>
+  <text x="540" y="1036" text-anchor="middle" font-family="${sans}" font-size="19" fill="${muted}">The dot is you. A larger dot means more state power.</text>
+  ${descSvg}
+  <text x="540" y="1258" text-anchor="middle" font-family="${sans}" font-size="21" font-weight="600" letter-spacing="1.5" fill="${muted}">${esc(summary)}</text>
+  <text x="540" y="1294" text-anchor="middle" font-family="${sans}" font-size="20" fill="${muted}" fill-opacity="0.85">${esc(host)}</text>
+</svg>`;
+  }
+
+  function savePng(){
+    if (!currentScores) return;
+    const svg = buildCardSVG(currentScores);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 1080; c.height = 1350;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, 1080, 1350);
+        c.toBlob((blob) => {
+          if (!blob){ msg('Could not build the image. Try another browser.'); return; }
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'where-do-you-stand.png';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          msg('Image saved.');
+        }, 'image/png');
+      } catch (err) {
+        msg('Could not build the image. Try another browser.');
+      }
+    };
+    img.onerror = () => msg('Could not build the image. Try another browser.');
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Routing and init                                                    */
+  /* ------------------------------------------------------------------ */
+  function route(){
+    const sc = decodeHash(location.hash);
+    if (sc){
+      currentScores = sc;
+      renderResult(sc, true);
+      return;
+    }
+    document.title = BASE_TITLE;
+    show('landing');
+  }
+
+  function init(){
+    $('#qTotal').textContent = '/ ' + ITEMS.length;
+    $('#heroMap').innerHTML = mapSVG({
+      labels: true, terrain: true,
+      blob: { x: -50, y: 50, r: 13, color: TYPES.reformer.color },
+      uid: 'h',
+      aria: 'Example political map: economic left to right, social progressive to conservative.'
+    });
+    $('#btnStart').addEventListener('click', startQuiz);
+    $('#btnBack').addEventListener('click', goBack);
+    $('#opts').addEventListener('click', onOptionClick);
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-act]');
+      if (!b) return;
+      const act = b.dataset.act;
+      if (act === 'png') savePng();
+      else if (act === 'copy') copyLink();
+      else if (act === 'again' || act === 'own') startQuiz();
+    });
+    window.addEventListener('hashchange', () => {
+      const sc = decodeHash(location.hash);
+      if (sc){ currentScores = sc; renderResult(sc, true); return; }
+      // Hash cleared or changed to something invalid: leave a shared result.
+      const onResult = !$('#screen-result').hidden;
+      if (onResult){
+        document.title = BASE_TITLE;
+        show('landing');
+      }
+    });
+    route();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

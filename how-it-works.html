@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>How this works — Party Lines</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23F3EBDC'/%3E%3Cpath d='M50 12v76M12 50h76' stroke='%231C1A17' stroke-width='4'/%3E%3Ccircle cx='32' cy='66' r='13' fill='%23BF5145' stroke='%231C1A17' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3EBDC; --paper2:#FBF5E8; --ink:#1C1A17; --muted:#6B6252; --line:rgba(28,26,23,.16);
+    --serif:"Fraunces","Iowan Old Style",Palatino,Georgia,serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background-color:#F3EBDC; color:var(--ink);
+    font-family:var(--sans); font-size:17px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.10 0 0 0 0 0.09 0 0 0 0.055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:26px 20px 48px}
+  a{color:inherit;text-underline-offset:3px}
+  a:focus-visible{outline:3px solid #2E7D7A;outline-offset:3px}
+  .back{display:inline-block;font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;margin-bottom:26px}
+  .back:hover{color:var(--ink)}
+  .kicker{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(38px,9vw,54px);line-height:1.02;letter-spacing:-.02em;margin:0 0 14px}
+  h2{font-family:var(--serif);font-weight:600;font-size:27px;line-height:1.15;letter-spacing:-.01em;margin:40px 0 12px;padding-top:20px;border-top:1.5px solid var(--line)}
+  p{margin:0 0 12px}
+  .lede{font-size:18px;color:#3B362E}
+  .muted{color:var(--muted);font-size:15px}
+  .axes{display:grid;gap:10px;margin:14px 0 6px}
+  .axcard{background:var(--paper2);border:1.5px solid rgba(28,26,23,.22);border-radius:14px;padding:14px 16px}
+  .axcard b{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .scene-item{background:var(--paper2);border:1.5px solid rgba(28,26,23,.22);border-radius:14px;padding:14px 16px;margin:0 0 10px}
+  .scene-item .no{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .scene-item .sc{font-family:var(--serif);font-size:20px;line-height:1.25;margin-bottom:10px}
+  .opt-line{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;padding:5px 0}
+  .opt-line .tag{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:10px;font-weight:700;margin-top:1px}
+  .opt-line .pole{color:var(--muted);font-size:13px;white-space:nowrap;margin-left:auto;padding-left:10px}
+  .opt-line .txt{flex:1}
+  @media (max-width:520px){
+    .opt-line{flex-wrap:wrap}
+    .opt-line .pole{margin-left:32px;padding-left:0;width:100%}
+  }
+  .typelist{display:grid;gap:10px}
+  .typecard{display:flex;gap:12px;background:var(--paper2);border:1.5px solid rgba(28,26,23,.22);border-radius:14px;padding:12px 14px}
+  .typecard .dot{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);margin-top:4px}
+  .typecard b{display:block;font-family:var(--serif);font-size:20px;font-weight:600}
+  .typecard .tsub{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:1px 0 6px}
+  .typecard p{margin:0;font-size:15px;color:#3B362E}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;background:rgba(28,26,23,.08);padding:1px 5px;border-radius:5px}
+  ul{margin:0 0 12px;padding-left:22px}
+  li{margin-bottom:6px}
+  .foot{margin-top:44px;padding-top:16px;border-top:1.5px solid var(--line);font-size:13px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Back to the quiz</a>
+  <p class="kicker">The fine print</p>
+  <h1>How this works</h1>
+  <p class="lede">Here is every rule behind your result, so you can check it.</p>
+
+  <h2>The three axes</h2>
+  <div class="axes">
+    <div class="axcard"><b>Economic · left ↔ right</b>Money: taxes, public services, markets and ownership.</div>
+    <div class="axcard"><b>Social · progressive ↔ conservative</b>Culture: openness and change against custom and continuity.</div>
+    <div class="axcard"><b>State power · less ↔ more</b>How much the state should watch, steer and decide.</div>
+  </div>
+
+  <h2>Scoring</h2>
+  <p>Each axis has 6 scenarios. Each answer gives 1 point to one side of its axis. The map sets the sign of each side:</p>
+  <ul>
+    <li><b>Economic:</b> left = −1, right = +1</li>
+    <li><b>Social:</b> conservative = −1, progressive = +1</li>
+    <li><b>State power:</b> less state = −1, more state = +1</li>
+  </ul>
+  <p>Add the 6 answers of an axis. Divide the sum by 6. Multiply by 100. With 6 answers the score is one of <b>−100, −67, −33, 0, +33, +67, +100</b>. So there are 49 places a dot can land on the map, and the map shows them all.</p>
+  <ul>
+    <li><b>Dot position:</b> x = economic score, y = social score.</li>
+    <li><b>Dot size:</b> state power. Radius = 6 + ((score + 100) ÷ 200) × 14. A small dot means less state, a big dot means more.</li>
+    <li><b>Type:</b> the region of the map your dot lands in: 4 corners, 4 edge midpoints, 1 centre.</li>
+  </ul>
+  <p class="muted">A 3–3 tie on an axis is real. It puts the dot on the 0 line. We do not stretch tie scores to look stronger.</p>
+
+  <h2>The 18 scenarios</h2>
+  <p class="muted">Each scenario gives two answers. Each answer points to one side of its axis.</p>
+  <div id="scenarios"></div>
+
+  <h2>The 9 types</h2>
+  <div class="typelist" id="typelist"></div>
+
+  <h2>Share links</h2>
+  <p>A result link ends with <code>#s=XYZ</code>. X, Y and Z are the economic, social and state-power scores, each written as one digit from 0 to 6: 0 = −100, 1 = −67, 2 = −33, 3 = 0, 4 = +33, 5 = +67, 6 = +100. Example: <code>#s=303</code> means economic 0, social −100, state power 0.</p>
+  <p>The link holds only the three scores. It never holds your answers to the 18 scenarios.</p>
+
+  <h2>What this is not</h2>
+  <ul>
+    <li>It is not a validated test. Each axis has only 6 scenarios. Treat it as a party game with good manners.</li>
+    <li>The scenarios are country-neutral and use plain English (ASD-STE100 style). Both answers of a scenario have the same length and the same tone.</li>
+    <li>The framing is simple by design: the real world mixes these questions more than a game can.</li>
+  </ul>
+
+  <h2>Privacy</h2>
+  <p>No account, no cookies, no analytics, no server. Your answers stay in the page and vanish when you close it. A shared link contains the three scores only.</p>
+
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var AXNAME = { econ: 'Economic', social: 'Social', power: 'State power' };
+  function poleName(axis, p){
+    if (axis === 'econ') return p < 0 ? 'Economic left' : 'Economic right';
+    if (axis === 'social') return p > 0 ? 'Progressive' : 'Conservative';
+    return p > 0 ? 'More state power' : 'Less state power';
+  }
+  var host = document.getElementById('scenarios');
+  host.innerHTML = ITEMS.map(function(it, i){
+    return '<div class="scene-item">' +
+      '<div class="no">' + (i + 1) + ' · ' + esc(AXNAME[it.axis]) + '</div>' +
+      '<div class="sc">' + esc(it.scene) + '</div>' +
+      '<div class="opt-line"><span class="tag">A</span><span class="txt">' + esc(it.A.t) + '</span><span class="pole">→ ' + esc(poleName(it.axis, it.A.p)) + '</span></div>' +
+      '<div class="opt-line"><span class="tag">B</span><span class="txt">' + esc(it.B.t) + '</span><span class="pole">→ ' + esc(poleName(it.axis, it.B.p)) + '</span></div>' +
+      '</div>';
+  }).join('');
+
+  var tl = document.getElementById('typelist');
+  tl.innerHTML = Object.keys(TYPES).map(function(k){
+    var T = TYPES[k];
+    return '<div class="typecard"><span class="dot" style="background:' + T.color + '"></span><div>' +
+      '<b>' + esc(T.name) + '</b>' +
+      '<div class="tsub">' + esc(T.sub) + '</div>' +
+      '<p>' + esc(T.desc) + '</p>' +
+      '</div></div>';
+  }).join('');
+})();
+</script>
+</body>
+</html>
